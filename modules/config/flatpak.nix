@@ -24,4 +24,11 @@
     # Flip to true (or enable update.auto) if you want automatic updates.
     update.onActivation = false;
   };
+
+  # NixOS does not add the Flatpak export dirs to XDG_DATA_DIRS, so Flatpak
+  # apps (e.g. Waywallen) never show up in the KDE app launcher. Append them
+  # for the graphical session.
+  environment.extraInit = ''
+    export XDG_DATA_DIRS="$XDG_DATA_DIRS:/var/lib/flatpak/exports/share:''${XDG_DATA_HOME:-$HOME/.local/share}/flatpak/exports/share"
+  '';
 }
