@@ -21,6 +21,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    nix-flatpak.url = "https://flakehub.com/f/gmodena/nix-flatpak/0.8.0.tar.gz";
+
     plasma-manager = {
       url = "github:nix-community/plasma-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -28,7 +30,7 @@
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, nur, antigravity-nix, plasma-manager, whisper-dictation, ... }: {
+  outputs = { self, nixpkgs, home-manager, nur, antigravity-nix, plasma-manager, whisper-dictation, nix-flatpak, ... }: {
     nixosConfigurations.my-basic-nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       modules = [
@@ -47,6 +49,9 @@
         ./configuration.nix
         ./modules/config/mullvad.nix
         ./modules/config/plex.nix
+        ./modules/config/flatpak.nix
+
+        nix-flatpak.nixosModules.nix-flatpak
 
         home-manager.nixosModules.home-manager {
           home-manager.useGlobalPkgs = true;
