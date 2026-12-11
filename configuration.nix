@@ -169,6 +169,8 @@
     opencode
     opencode-desktop
     whisper-dictation
+    # Wallpaper Engine content support for KDE Plasma (shows as a wallpaper type)
+    kdePackages.wallpaper-engine-plugin
   ];
 
   # Auto-install LeetBuddy (Chrome extension) from the Web Store.
