@@ -12,6 +12,11 @@
     dnsutils  # provides dig and nslookup
     unstable.uv
     python3
+    # ha-mcp requires Python 3.14; expose only `python3.14` so it does not
+    # collide with the profile's python3 (3.13).
+    (writeShellScriptBin "python3.14" ''
+      exec ${unstable.python314}/bin/python3.14 "$@"
+    '')
   ];
 
   # uv must not download generic-CPython builds on NixOS; use the nix python
@@ -42,6 +47,7 @@
     ./modules/home-manager/applications/owocr.nix
     ./modules/home-manager/applications/anki.nix
     ./modules/home-manager/applications/godot.nix
+    ./modules/home-manager/applications/gimp.nix
     ./modules/home-manager/applications/game-bots.nix
     ./modules/home-manager/applications/whisper.nix
 

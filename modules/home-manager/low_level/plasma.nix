@@ -29,6 +29,15 @@
         key = "Meta+H";
         command = "/home/km/nixos-config/scripts/toggle-hdr.sh";
       };
+      # Swallow Meta+/ at the compositor level so apps (e.g. Electron) don't
+      # type a literal "/" while whisper-dictation records. The daemon reads
+      # raw evdev events, so it still sees the hotkey.
+      "dictation-hotkey-swallow" = {
+        name = "Dictation hotkey (swallow)";
+        comment = "Consumes Meta+/ so apps don't type a slash; whisper-dictation reads the raw key";
+        key = "Meta+/";
+        command = "/run/current-system/sw/bin/true";
+      };
     };
   };
 }
