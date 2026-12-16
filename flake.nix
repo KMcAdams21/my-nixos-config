@@ -50,7 +50,28 @@
             antigravity = final.google-antigravity;
           })
           (final: prev: {
-            whisper-dictation = whisper-dictation.packages.${prev.system}.default;
+            # Upstream wrapper only puts gtk4 + gobject-introspection in
+            # GI_TYPELIB_PATH, but importing Gtk-4.0 also needs graphene,
+            # pango, harfbuzz, glib and gdk-pixbuf typelibs (the daemon
+            # crashed with "Typelib file for namespace 'Graphene' not found").
+            whisper-dictation = (whisper-dictation.packages.${prev.system}.default).overrideAttrs (old: {
+              postFixup = (old.postFixup or "") + ''
+                wrapProgram $out/bin/whisper-dictation \
+                  --prefix GI_TYPELIB_PATH : ${
+                    final.lib.makeSearchPath "lib/girepository-1.0" [
+                      final.gtk4
+                      final.graphene
+                      # pango/glib are multi-output; default output is -bin
+                      # and has no typelibs, so point at .out explicitly.
+                      final.pango.out
+                      final.harfbuzz
+                      final.glib.out
+                      final.gdk-pixbuf
+                      final.gobject-introspection
+                    ]
+                  }
+              '';
+            });
           })
         ]; })
         { nixpkgs.config.allowUnfree = true; }
