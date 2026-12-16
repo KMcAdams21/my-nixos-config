@@ -4,6 +4,7 @@
 {
   programs.vesktop = {
     enable = true;
+    package = pkgs.unstable.vesktop;
 
     settings = {
       tray = true;

@@ -3,6 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";
@@ -30,13 +31,21 @@
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, nur, antigravity-nix, plasma-manager, whisper-dictation, nix-flatpak, ... }: {
+  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, nur, antigravity-nix, plasma-manager, whisper-dictation, nix-flatpak, ... }: {
     nixosConfigurations.my-basic-nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       modules = [
         ({ nixpkgs.overlays = [
           nur.overlays.default
           antigravity-nix.overlays.default
+          # Expose nixpkgs-unstable as `pkgs.unstable` for packages that need
+          # to track unstable (e.g. vesktop).
+          (final: prev: {
+            unstable = import nixpkgs-unstable {
+              system = prev.system;
+              config = prev.config;
+            };
+          })
           (final: prev: {
             antigravity = final.google-antigravity;
           })

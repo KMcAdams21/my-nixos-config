@@ -10,7 +10,7 @@
     lyrebird
     pkgs.qbittorrent
     dnsutils  # provides dig and nslookup
-    uv
+    unstable.uv
     python3
   ];
 

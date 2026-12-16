@@ -2,6 +2,6 @@
 
 {
   home.packages = with pkgs; [
-    melonds
+    unstable.melonds
   ];
 }

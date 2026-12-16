@@ -166,8 +166,8 @@
     git
     xclip
     headsetcontrol
-    opencode
-    opencode-desktop
+    unstable.opencode
+    unstable.opencode-desktop
     whisper-dictation
   ];
 
