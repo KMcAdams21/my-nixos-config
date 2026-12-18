@@ -4,6 +4,8 @@
 {
   programs.firefox = {
     enable = true;
+    # Developer Edition (Beta channel) instead of stable release.
+    package = pkgs.firefox-devedition;
     configPath = ".mozilla/firefox";
     profiles.default = {
       settings = {

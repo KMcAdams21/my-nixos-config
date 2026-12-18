@@ -43,6 +43,7 @@
     ./modules/home-manager/applications/melonDS.nix
     ./modules/home-manager/applications/retroarch.nix
     ./modules/home-manager/applications/vesktop.nix
+    ./modules/home-manager/applications/discord.nix
     ./modules/home-manager/applications/obs.nix
     ./modules/home-manager/applications/owocr.nix
     ./modules/home-manager/applications/anki.nix
