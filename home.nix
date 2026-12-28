@@ -22,6 +22,16 @@
   # uv must not download generic-CPython builds on NixOS; use the nix python
   home.sessionVariables = {
     UV_PYTHON_DOWNLOADS = "never";
+
+    # Global Proton HDR on KDE Plasma Wayland. These live in the Steam
+    # process environment, so every game Steam launches inherits them and
+    # no per-game launch options are needed. Requires GE-Proton (the only
+    # installed tool with Wine's Wayland driver) as Steam's global Proton,
+    # HDR enabled on the monitor (Meta+H), and HDR switched on in-game.
+    PROTON_ENABLE_WAYLAND = "1";
+    PROTON_ENABLE_HDR = "1";
+    DXVK_HDR = "1";
+    ENABLE_HDR_WSI = "1";
   };
 
   # Import individual Home Manager modules for specific applications/services
